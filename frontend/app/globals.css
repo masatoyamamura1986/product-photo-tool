@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 10% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 10% 15%;
+    --primary: 220 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 224 10% 15%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 8% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 224 10% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 220 70% 50%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ドラッグ&ドロップエリア */
+.drop-zone {
+  @apply border-2 border-dashed border-muted-foreground/25 rounded-lg
+    transition-colors duration-200 cursor-pointer;
+}
+.drop-zone:hover,
+.drop-zone.drag-over {
+  @apply border-primary/50 bg-primary/5;
+}
+
+/* プログレスバー */
+.progress-bar {
+  @apply h-2 bg-muted rounded-full overflow-hidden;
+}
+.progress-bar-fill {
+  @apply h-full bg-primary rounded-full transition-all duration-300 ease-out;
+}
+
+/* チェッカーボード（透過表示用） */
+.checkerboard {
+  background-image:
+    linear-gradient(45deg, #e0e0e0 25%, transparent 25%),
+    linear-gradient(-45deg, #e0e0e0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e0e0e0 75%),
+    linear-gradient(-45deg, transparent 75%, #e0e0e0 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
